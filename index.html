@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TeenFlow: a free homework planner, focus timer and study room for teenagers.">
+<title>TeenFlow – Plan. Focus. Study together.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div><h1>TeenFlow</h1><small>Plan. Focus. Study together.</small></header>
+<nav role="tablist" aria-label="TeenFlow features">
+<button role="tab" data-tab="planner" aria-selected="true">Homework planner</button>
+<button role="tab" data-tab="timer" aria-selected="false">Focus timer</button>
+<button role="tab" data-tab="room" aria-selected="false">Study room</button>
+</nav>
+<main>
+<section id="planner" class="on" aria-label="Homework planner">
+<h2>Homework planner</h2>
+<form id="taskForm"><input type="text" id="taskText" placeholder="e.g. Maths exercise page 42" aria-label="Task" required maxlength="80">
+<select id="taskSubject" aria-label="Subject"><option>Maths</option><option>English</option><option>Science</option><option>Other</option></select>
+<input type="date" id="taskDue" aria-label="Due date"><button class="btn" type="submit">Add</button></form>
+<ul id="taskList"></ul><p class="muted" id="taskStat"></p>
+</section>
+<section id="timer" aria-label="Focus timer"><div class="timer">
+<h2>Focus timer</h2>
+<div class="row"><button class="btn ghost" data-min="25">25 min focus</button><button class="btn ghost" data-min="5">5 min break</button><button class="btn ghost" data-min="45">45 min deep work</button></div>
+<div class="dial" id="dial"><div id="clock">25:00</div></div>
+<div class="row"><button class="btn" id="startBtn">Start</button><button class="btn ghost" id="resetBtn">Reset</button></div>
+<p class="muted" id="sessions"></p></div>
+</section>
+<section id="room" aria-label="Study room">
+<h2>Study room</h2>
+<p class="muted">Open this page in two tabs of the same browser to try a room. (Prototype: rooms use the browser’s BroadcastChannel, not a server.)</p>
+<form id="roomForm"><input type="text" id="nick" placeholder="Your nickname" required maxlength="20" aria-label="Nickname"><input type="text" id="roomName" placeholder="Room name" value="maths-club" required maxlength="20" aria-label="Room name"><button class="btn alt" type="submit">Join</button></form>
+<div id="roomBox" hidden><h3 id="roomTitle"></h3><ul class="members" id="members"></ul>
+<form id="goalForm"><input type="text" id="goalText" placeholder="Share today’s goal" maxlength="60" aria-label="Goal"><button class="btn" type="submit">Share</button></form>
+<ul class="msg" id="goals"></ul><button class="btn ghost" id="leaveBtn">Leave</button></div>
+</section>
+</main>
+<script src="js/utils.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/room.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
